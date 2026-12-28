@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>عيادة ميسان الطبية — حجز المواعيد والتحاليل الطبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f9fa;
+      --surface: #ffffff;
+      --ink: #0d222b;
+      --muted: #546c76;
+      --primary: #0a5c6b;
+      --secondary: #0d9488;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --line: #d7e6ec;
+      --soft-tint: #e6f4f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: clip;
+    }
+
+    .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--soft-tint);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a.nav-item { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a.nav-item:hover { color: var(--primary); }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--line);
+    }
+    .btn-outline:hover { background: var(--soft-tint); }
+
+    .hero-wrap {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(13, 148, 136, 0.14), transparent 48%),
+        radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.11), transparent 42%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero {
+      padding: 40px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+      scroll-margin-top: 82px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft-tint);
+      color: var(--primary);
+      border: 1px solid #bce0e8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.8vw, 2.85rem);
+      line-height: 1.22;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--secondary); }
+    .hero p { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
+
+    /* دليل الاستعداد السريع للتحاليل */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--secondary);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(10, 92, 107, 0.08);
+      margin-bottom: 16px;
+    }
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .calc-head h2 { font-size: 1.15rem; color: var(--primary); }
+    .calc-pill {
+      background: var(--soft-tint);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: #fff;
+    }
+    .conditional-field {
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+    .conditional-field.is-visible { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .calc-result {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+    .calc-result strong { color: var(--primary); font-size: 1.05rem; display: block; }
+    .calc-result .unit-sub { color: var(--secondary); font-size: 0.88rem; font-weight: 600; display: block; margin-top: 2px; }
+    .calc-result span { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 2px; }
+
+    /* ملاحظة مصغرة */
+    .calc-note {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .meta > div {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-right: 3px solid var(--secondary);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .meta strong { display: block; color: var(--ink); font-size: 0.94rem; }
+
+    .card-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(10, 92, 107, 0.08);
+      scroll-margin-top: 84px;
+    }
+    .card-form h2 { font-size: 1.2rem; color: var(--primary); margin-bottom: 4px; }
+    .card-form .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .status { margin-top: 10px; font-size: 0.88rem; color: var(--primary); min-height: 20px; font-weight: 500; }
+
+    section.sec { padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 74px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 { font-size: 1.42rem; color: var(--primary); margin-bottom: 4px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--soft-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .box h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 6px; }
+    .box p { color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      background: var(--primary);
+      color: #e6f2f6;
+      padding: 26px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .wrap { padding: 0 20px; }
+      .nav-links a.nav-item { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 26px 8px 34px; gap: 20px; }
+      .hero h1 { font-size: clamp(1.55rem, 6.2vw, 2.3rem); }
+      .hero h1 span { display: block; margin-top: 4px; }
+      .meta, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+      section.sec { padding: 36px 0; }
+      body { padding-bottom: 78px; }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(13, 34, 43, 0.08);
+      }
+      .mobile-bar .btn { width: 100%; min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">🔬</span>
+        <span>عيادة ميسان الطبية</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-item" href="#services">التحاليل</a>
+        <a class="nav-item" href="#coverage">الموقع والتغطية</a>
+        <a class="btn" href="#bookingForm">احجز موعد</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-wrap">
+      <section class="wrap hero" id="book">
+        <div>
+          <span class="badge">العمارة — ميسان • تحليلات مرضية دقيقة</span>
+          <h1>حجز مواعيد <span>عيادة ميسان الطبية</span></h1>
+          <p>احجز موعدك مع الطبيب وكذلك يمكنك طلب من المختبر خدمة سحب عينات في المنزل بسهولة.</p>
+
+          <!-- دليل الاستعداد السريع للتحاليل -->
+          <div class="calc-card" id="prepGuide">
+            <div class="calc-head">
+              <h2>دليل الاستعداد للتحليل</h2>
+              <span class="calc-pill">إرشاد سريع قبل الفحص</span>
+            </div>
+            <div class="field">
+              <label for="testSelect">اختر نوع التحليل لمعرفة الشروط:</label>
+              <select id="testSelect">
+                <option value="comprehensive">باقة الفحص الشامل (سكري، دهون، وظائف)</option>
+                <option value="fasting">السكر الصائم والدهون الثلاثية</option>
+                <option value="vitamins">الفيتامينات والهرمونات (D، B12، الغدة)</option>
+                <option value="cbc">صورة الدم الكاملة (CBC)</option>
+              </select>
+            </div>
+            <div class="calc-result">
+              <strong id="prepTitle">الصيام: 8 – 12 ساعة قبل السحب</strong>
+              <div class="unit-sub" id="prepTime">وقت ظهور النتيجة: خلال نفس اليوم (3 – 5 ساعات)</div>
+              <span id="prepNote">يُسمح بشرب الماء فقط أثناء فترة الصيام.</span>
+            </div>
+            <p class="calc-note">
+              ملاحظة: إذا كنت تتناول أدوية مزمنة (مثل الضغط أو السكري)، يُرجى إبلاغ المختبر أو استشارة الطبيب قبل التوقف عن أي دواء قبل التحليل.
+            </p>
+          </div>
+
+          <div class="meta">
+            <div><strong>7:30 ص – 10:00 م</strong>ساعات العمل اليومية</div>
+            <div><strong>أجهزة حديثة</strong>دقة عالية بالنتائج</div>
+            <div><strong>سحب منزلي</strong>لراحتكم في البيت</div>
+          </div>
+        </div>
+
+        <form class="card-form" id="bookingForm">
+          <h2>حجز موعد الطبيب أو سحب منزلي</h2>
+          <p class="sub">نؤكد الموعد عبر الهاتف أو واتساب.</p>
+          <div class="field">
+            <label for="patientName">الاسم الكامل</label>
+            <input id="patientName" type="text" placeholder="مثال: محمد حسن" required />
+          </div>
+          <div class="field">
+            <label for="doctor">اختر الطبيب</label>
+            <select id="doctor" required>
+              <option value="">اختر الطبيب أو القسم</option>
+              <option value="طبيب باطنية">طبيب باطنية</option>
+              <option value="طبيبة نسائية">طبيبة نسائية</option>
+              <option value="طبيب أسنان">طبيب أسنان</option>
+              <option value="مختبر">مختبر</option>
+            </select>
+          </div>
+          <div class="field conditional-field" id="serviceFieldWrap">
+            <label for="type">نوع الخدمة</label>
+            <select id="type">
+              <option value="">اختر الخدمة</option>
+              <option value="حجز موعد داخل المختبر">حجز موعد داخل المختبر</option>
+              <option value="باقة الفحص الشامل">باقة الفحص الشامل</option>
+              <option value="سحب عينات منزلي">سحب عينات منزلي</option>
+            </select>
+          </div>
+          <div class="field conditional-field" id="testsFieldWrap">
+            <label for="testsInfo">التحاليل المطلوبة (إن وجدت)</label>
+            <input id="testsInfo" type="text" placeholder="مثال: سكر تراكمي، فيتامين D، CBC" />
+          </div>
+          <div class="field conditional-field" id="addressFieldWrap">
+            <label for="district">الحي والعنوان في العمارة</label>
+            <input id="district" type="text" placeholder="مثال: حي العسكري، قرب جامع..." />
+          </div>
+          <div class="field">
+            <label for="timeSlot">الوقت المناسب</label>
+            <select id="timeSlot" required>
+              <option value="">اختر الوقت المناسب</option>
+              <option value="مستعجل (أقرب وقت متاح)">مستعجل (أقرب وقت متاح)</option>
+              <option value="صباحاً (8:00 - 12:00)">صباحاً (8:00 - 12:00)</option>
+              <option value="ظهراً (12:00 - 4:00)">ظهراً (12:00 - 4:00)</option>
+              <option value="عصراً (4:00 - 7:00)">عصراً (4:00 - 7:00)</option>
+              <option value="ليلاً (7:00 - 10:00)">ليلاً (7:00 - 10:00)</option>
+              <option value="حجز ليوم آخر">حجز ليوم آخر</option>
+            </select>
+          </div>
+          <div class="field conditional-field" id="customDayWrap">
+            <label for="customDay">اليوم والوقت المناسب</label>
+            <input id="customDay" type="text" placeholder="مثال: الأربعاء صباحاً أو 10:00 ص" />
+          </div>
+          <div class="field">
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" type="tel" inputmode="tel" placeholder="07XX XXX XXXX" required />
+          </div>
+          <button class="btn" style="width:100%" type="submit">إرسال الحجز عبر واتساب</button>
+          <div class="status" id="status"></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>الخدمات والتحاليل الأساسية</h2>
+          <p>تشخيص مخبري موثوق بأحدث الأجهزة المعتمدة</p>
+        </div>
+        <div class="grid-3">
+          <div class="box">
+            <span class="tag">التحاليل الشاملة</span>
+            <h3>فحوصات الدم الروتينية</h3>
+            <p>صورة الدم الكاملة، السكر التراكمي والصائم، الدهون، ووظائف الكبد والكلى بدقة عالية.</p>
+          </div>
+          <div class="box">
+            <span class="tag">الهرمونات والفيتامينات</span>
+            <h3>الغدة الدرقية والفيتامينات</h3>
+            <p>تحاليل فيتامين D، فيتامين B12، مخزون الحديد، وجميع تحاليل الهرمونات التخصصية.</p>
+          </div>
+          <div class="box">
+            <span class="tag">خدمة منزلية</span>
+            <h3>سحب العينات المنزلي</h3>
+            <p>فريق متخصص يصلك إلى باب المنزل لسحب العينات مع إرسال النتائج مباشرة عبر واتساب.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="coverage">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>الموقع ومناطق التغطية</h2>
+          <p>موقع المختبر في العمارة وتغطية السحب المنزلي للأحياء المجاورة</p>
+        </div>
+        <div class="grid-4">
+          <div class="box">
+            <span class="tag">الموقع</span>
+            <h3>العمارة — ميسان</h3>
+            <p>أضف العنوان الدقيق والعلامة الدالة للمختبر هنا.</p>
+            <a class="btn btn-outline btn-sm" href="https://maps.google.com/?q=31.8356,47.1449" target="_blank" rel="noopener">فتح في الخرائط</a>
+          </div>
+          <div class="box">
+            <span class="tag">المختبر</span>
+            <h3>مراجعة مباشرة</h3>
+            <p>استقبال المراجعين يومياً مع أولوية لأصحاب الحجوزات المسبقة وكبار السن.</p>
+          </div>
+          <div class="box">
+            <span class="tag">السحب المنزلي</span>
+            <h3>الأحياء السكنية</h3>
+            <p>تغطية يومية لمختلف أحياء العمارة مع إمكانية جدولة زيارات صباحية للصائمين.</p>
+          </div>
+          <div class="box">
+            <span class="tag">مباشر</span>
+            <h3>التواصل المباشر</h3>
+            <p>هاتف وواتساب: 0770 000 0000 — البريد: info@example.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>عيادة ميسان الطبية — العمارة، ميسان</span>
+      <span>© 2026 جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="إجراءات سريعة">
+    <a class="btn btn-outline" href="tel:+9647700000000">اتصال مباشر</a>
+    <a class="btn" href="#bookingForm">احجز موعد</a>
+  </div>
+
+  <script>
+    // دليل الاستعداد للتحاليل
+    const testSelect = document.getElementById('testSelect');
+    const prepTitle = document.getElementById('prepTitle');
+    const prepTime = document.getElementById('prepTime');
+    const prepNote = document.getElementById('prepNote');
+
+    const prepData = {
+      comprehensive: {
+        title: 'الصيام: 8 – 12 ساعة قبل السحب',
+        time: 'وقت ظهور النتيجة: خلال نفس اليوم (3 – 5 ساعات)',
+        note: 'يُسمح بشرب الماء فقط أثناء فترة الصيام للحصول على أدق نتيجة.'
+      },
+      fasting: {
+        title: 'الصيام: 10 – 12 ساعة (للسكر والدهون)',
+        time: 'وقت ظهور النتيجة: خلال 1 – 2 ساعة',
+        note: 'يُفضل إجراء السحب في الصباح الباكر وتجنب المجهود البدني قبل الفحص.'
+      },
+      vitamins: {
+        title: 'الصيام: غير مطلوب غالباً',
+        time: 'وقت ظهور النتيجة: خلال 3 – 6 ساعات',
+        note: 'يفضّل إبلاغ المختبر في حال كنت تتناول مكملات فيتامينات أو أدوية للغدة.'
+      },
+      cbc: {
+        title: 'الصيام: غير مطلوب',
+        time: 'وقت ظهور النتيجة: خلال 30 دقيقة',
+        note: 'يمكن إجراء التحليل في أي وقت من اليوم دون تحضيرات مسبقة.'
+      }
+    };
+
+    function updatePrepGuide() {
+      const info = prepData[testSelect.value];
+      if (!info) return;
+      prepTitle.textContent = info.title;
+      prepTime.textContent = info.time;
+      prepNote.textContent = info.note;
+    }
+
+    testSelect.addEventListener('change', updatePrepGuide);
+    updatePrepGuide();
+
+    // حقول النموذج الشرطية
+    const doctorSelect = document.getElementById('doctor');
+    const serviceFieldWrap = document.getElementById('serviceFieldWrap');
+    const typeSelect = document.getElementById('type');
+    const testsFieldWrap = document.getElementById('testsFieldWrap');
+    const testsInfoInput = document.getElementById('testsInfo');
+    const addressFieldWrap = document.getElementById('addressFieldWrap');
+    const districtInput = document.getElementById('district');
+    const timeSlotSelect = document.getElementById('timeSlot');
+    const customDayWrap = document.getElementById('customDayWrap');
+    const customDayInput = document.getElementById('customDay');
+    const form = document.getElementById('bookingForm');
+    const status = document.getElementById('status');
+
+    function syncServiceFields() {
+      const isLab = doctorSelect.value === 'مختبر';
+
+      if (isLab) {
+        serviceFieldWrap.classList.add('is-visible');
+        typeSelect.required = true;
+      } else {
+        serviceFieldWrap.classList.remove('is-visible');
+        typeSelect.required = false;
+        typeSelect.value = '';
+      }
+
+      const service = isLab ? typeSelect.value : '';
+
+      if (service) {
+        testsFieldWrap.classList.add('is-visible');
+      } else {
+        testsFieldWrap.classList.remove('is-visible');
+        testsInfoInput.value = '';
+      }
+
+      if (service === 'سحب عينات منزلي') {
+        addressFieldWrap.classList.add('is-visible');
+        districtInput.required = true;
+      } else {
+        addressFieldWrap.classList.remove('is-visible');
+        districtInput.required = false;
+        districtInput.value = '';
+      }
+    }
+
+    function syncTimeFields() {
+      const isOtherDay = timeSlotSelect.value === 'حجز ليوم آخر';
+
+      if (isOtherDay) {
+        customDayWrap.classList.add('is-visible');
+        customDayInput.required = true;
+      } else {
+        customDayWrap.classList.remove('is-visible');
+        customDayInput.required = false;
+        customDayInput.value = '';
+      }
+    }
+
+    doctorSelect.addEventListener('change', syncServiceFields);
+    typeSelect.addEventListener('change', syncServiceFields);
+    timeSlotSelect.addEventListener('change', syncTimeFields);
+    syncServiceFields();
+    syncTimeFields();
+
+    // إرسال الحجز عبر واتساب
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const doctor = doctorSelect.value;
+      const isLab = doctor === 'مختبر';
+      const type = isLab ? typeSelect.value : '';
+      const testsInfo = isLab ? testsInfoInput.value.trim() : '';
+      const district = isLab && type === 'سحب عينات منزلي' ? districtInput.value.trim() : '';
+      const timeSlot = timeSlotSelect.value;
+      const customDay = timeSlot === 'حجز ليوم آخر' ? customDayInput.value.trim() : '';
+      const phone = document.getElementById('phone').value.trim();
+
+      const isUrgent = timeSlot.includes('مستعجل');
+      const priorityLine = isUrgent ? '🚨 أولوية: مستعجل\n' : '';
+      const serviceLine = type ? `\nالخدمة: ${type}` : '';
+      const testsLine = testsInfo ? `\nالتحاليل المطلوبة: ${testsInfo}` : '';
+      const addressLine = district ? `\nالعنوان للسحب المنزلي: ${district}` : '';
+      const customDayLine = customDay ? `\nاليوم والوقت المحدد: ${customDay}` : '';
+
+      const text = encodeURIComponent(
+        `${priorityLine}طلب حجز موعد — عيادة ميسان الطبية\nالاسم: ${name}\nالجهة / الطبيب: ${doctor}${serviceLine}${testsLine}${addressLine}\nالوقت المناسب: ${timeSlot}${customDayLine}\nالهاتف: ${phone}`
+      );
+      status.textContent = isUrgent
+        ? 'تم تجهيز الحجز المستعجل، جارٍ تحويلك إلى واتساب...'
+        : 'تم تجهيز الحجز، جارٍ تحويلك إلى واتساب...';
+      window.open(`https://wa.me/9647700000000?text=${text}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
